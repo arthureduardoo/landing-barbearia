@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbearia Alinhado</title>
+  <meta name="description" content="Corte e barba com hora marcada. Veja os preços, os horários e agende pelo WhatsApp.">
+  <meta name="theme-color" content="#B91C2C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='28' rx='5' fill='%23B91C2C'/%3E%3Cpath d='M11 11l10-5v6l-10 5zM11 21l10-5v6l-10 5z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ceramic: #ECF0EE;
+      --ink: #101B2E;
+      --red: #B91C2C;
+      --blue: #1D4F91;
+      --line: rgba(16, 27, 46, 0.22);
+      --tile: rgba(16, 27, 46, 0.06);
+      --pole-w: clamp(14px, 3vw, 34px);
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+      --text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ceramic);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    /* O poste de barbeiro: único elemento ousado da página */
+    .pole {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--pole-w);
+      z-index: 10;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--red) 0 22px,
+        #fff 22px 44px,
+        var(--blue) 44px 66px,
+        #fff 66px 88px
+      );
+      background-size: 100% 124.45px;
+      box-shadow:
+        inset -5px 0 9px rgba(0, 0, 0, 0.24),
+        inset 4px 0 7px rgba(255, 255, 255, 0.55);
+      animation: pole-spin 6s linear infinite;
+    }
+
+    @keyframes pole-spin {
+      to { background-position: 0 -124.45px; }
+    }
+
+    .page { margin-left: var(--pole-w); }
+
+    .wrap {
+      width: 100%;
+      max-width: 68rem;
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Topo */
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1.5rem;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: 0.35;
+    }
+
+    .status[data-state="open"] .status-dot { background: var(--blue); opacity: 1; }
+    .status[data-state="closed"] .status-dot { background: var(--red); opacity: 1; }
+
+    /* Hero */
+    .hero {
+      background-image:
+        linear-gradient(var(--tile) 1px, transparent 1px),
+        linear-gradient(90deg, var(--tile) 1px, transparent 1px);
+      background-size: 72px 72px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hero-body {
+      padding-block: clamp(3rem, 9vw, 7rem) clamp(3.5rem, 10vw, 8rem);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.6rem, 12vw, 9.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .hero-lead {
+      max-width: 34rem;
+      margin: 1.75rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.75rem;
+      margin-top: 2.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.95rem 1.6rem;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--red);
+      border-radius: 3px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .btn:hover { background: var(--ink); border-color: var(--ink); }
+
+    .link-quiet {
+      font-weight: 500;
+      text-underline-offset: 4px;
+    }
+
+    /* Seções */
+    .section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1;
+    }
+
+    .section-lead {
+      max-width: 34rem;
+      margin: 0 0 2rem;
+    }
+
+    /* Placa de preços */
+    .price-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 2px solid var(--ink);
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      column-gap: 0.85rem;
+      padding: 1.2rem 0.6rem;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      transition: background-color 0.15s;
+    }
+
+    .price-row:hover { background: rgba(185, 28, 44, 0.07); }
+
+    .price-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .price-row:hover .price-name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+
+    .price-leader {
+      align-self: end;
+      height: 1px;
+      margin-bottom: 0.35rem;
+      border-bottom: 2px dotted var(--line);
+    }
+
+    .price-value {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.8rem;
+      line-height: 1.1;
+      color: var(--red);
+    }
+
+    .price-desc {
+      grid-column: 1 / -1;
+      margin: 0.2rem 0 0;
+      max-width: 36rem;
+      font-size: 0.98rem;
+    }
+
+    .price-note { margin: 1.25rem 0 0; font-size: 0.95rem; }
+
+    /* Horários e endereço */
+    .info {
+      background: var(--ink);
+      color: var(--ceramic);
+    }
+
+    .info .section-lead { color: var(--ceramic); }
+    .info :focus-visible { outline-color: #fff; }
+
+    .info-grid {
+      display: grid;
+      gap: clamp(2.5rem, 6vw, 4rem);
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+
+    .hours { margin: 0; }
+
+    .hours div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(236, 240, 238, 0.28);
+    }
+
+    .hours dt { font-weight: 500; }
+    .hours dd { margin: 0; }
+
+    address { font-style: normal; margin-bottom: 1.5rem; }
+
+    .btn-light {
+      background: var(--ceramic);
+      color: var(--ink);
+      border-color: var(--ceramic);
+    }
+
+    .btn-light:hover { background: transparent; color: var(--ceramic); border-color: var(--ceramic); }
+
+    /* Rodapé: piso de azulejo */
+    .floor {
+      height: 40px;
+      background:
+        conic-gradient(var(--ink) 25%, var(--ceramic) 0 50%, var(--ink) 0 75%, var(--ceramic) 0)
+        0 0 / 40px 40px;
+    }
+
+    .foot {
+      padding-block: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .foot p { margin: 0; }
+
+    @media (max-width: 34rem) {
+      .price-name, .price-value { font-size: 1.5rem; }
+      .btn { width: 100%; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pole { animation: none; }
+      .btn, .price-row { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pole" aria-hidden="true"></div>
+
+  <div class="page">
+    <section class="hero">
+      <div class="wrap">
+        <header class="top">
+          <a class="brand" href="#">Barbearia Alinhado</a>
+          <p class="status" id="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Veja os horários de atendimento</span>
+          </p>
+        </header>
+
+        <div class="hero-body">
+          <h1>Corte e barba com hora marcada.</h1>
+          <p class="hero-lead">
+            Atendimento de terça a sábado, sem fila. Escolha o serviço e agende pelo WhatsApp em menos de um minuto.
+          </p>
+          <div class="actions">
+            <a class="btn" id="cta-main" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar pelo WhatsApp</a>
+            <a class="link-quiet" href="#precos">Ver preços</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" id="precos">
+        <div class="wrap">
+          <h2>Serviços e preços</h2>
+          <p class="section-lead">Toque em um serviço para agendar pelo WhatsApp.</p>
+
+          <ul class="price-list">
+            <li>
+              <a class="price-row" data-servico="Corte" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%3A%20Corte">
+                <span class="price-name">Corte</span>
+                <span class="price-leader" aria-hidden="true"></span>
+                <span class="price-value">R$ 45</span>
+                <p class="price-desc">Tesoura ou máquina, com acabamento de navalha no pescoço.</p>
+              </a>
+            </li>
+            <li>
+              <a class="price-row" data-servico="Barba" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%3A%20Barba">
+                <span class="price-name">Barba</span>
+                <span class="price-leader" aria-hidden="true"></span>
+                <span class="price-value">R$ 35</span>
+                <p class="price-desc">Toalha quente, navalha e hidratação.</p>
+              </a>
+            </li>
+            <li>
+              <a class="price-row" data-servico="Corte e barba" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%3A%20Corte%20e%20barba">
+                <span class="price-name">Corte e barba</span>
+                <span class="price-leader" aria-hidden="true"></span>
+                <span class="price-value">R$ 70</span>
+                <p class="price-desc">Os dois serviços no mesmo horário.</p>
+              </a>
+            </li>
+            <li>
+              <a class="price-row" data-servico="Sobrancelha" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%3A%20Sobrancelha">
+                <span class="price-name">Sobrancelha</span>
+                <span class="price-leader" aria-hidden="true"></span>
+                <span class="price-value">R$ 15</span>
+                <p class="price-desc">Alinhamento com navalha.</p>
+              </a>
+            </li>
+            <li>
+              <a class="price-row" data-servico="Pezinho" href="https://wa.me/5561900000000?text=Ol%C3%A1!%20Quero%20agendar%3A%20Pezinho">
+                <span class="price-name">Pezinho</span>
+                <span class="price-leader" aria-hidden="true"></span>
+                <span class="price-value">R$ 15</span>
+                <p class="price-desc">Acabamento do contorno entre um corte e outro.</p>
+              </a>
+            </li>
+          </ul>
+
+          <p class="price-note">Aceitamos Pix, dinheiro e cartão.</p>
+        </div>
+      </section>
+
+      <section class="section info" id="horarios">
+        <div class="wrap info-grid">
+          <div>
+            <h2>Horários</h2>
+            <dl class="hours">
+              <div><dt>Terça a sexta</dt><dd>9h às 20h</dd></div>
+              <div><dt>Sábado</dt><dd>8h às 18h</dd></div>
+              <div><dt>Domingo e segunda</dt><dd>Fechado</dd></div>
+            </dl>
+          </div>
+
+          <div>
+            <h2>Onde fica</h2>
+            <address>
+              Rua Exemplo, 123<br>
+              Centro
+            </address>
+            <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Exemplo+123+Centro">Abrir no mapa</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="floor" aria-hidden="true"></div>
+      <div class="wrap foot">
+        <p>Barbearia Alinhado é uma marca fictícia. Este site é uma demonstração de portfólio.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===== Troque estes dados para cada cliente =====
+    const CONFIG = {
+      whatsapp: "5561900000000", // DDI + DDD + número, só dígitos
+      timeZone: "America/Sao_Paulo",
+      // Horário por dia da semana (0 = domingo). [abre, fecha] em horas, ou null se fechado
+      hours: { 0: null, 1: null, 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [8, 18] }
+    };
+    // ================================================
+
+    const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+    function whatsappLink(message) {
+      return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
+    }
+
+    // Links de agendamento usam o número definido em CONFIG
+    document.getElementById("cta-main").href = whatsappLink("Olá! Quero agendar um horário.");
+    document.querySelectorAll("[data-servico]").forEach(function (el) {
+      el.href = whatsappLink("Olá! Quero agendar: " + el.dataset.servico);
+    });
+
+    function agoraNoFuso() {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: CONFIG.timeZone,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(new Date());
+      function get(type) {
+        return parts.find(function (p) { return p.type === type; }).value;
+      }
+      var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return { day: days[get("weekday")], minutes: Number(get("hour")) * 60 + Number(get("minute")) };
+    }
+
+    function atualizarStatus() {
+      var box = document.getElementById("status");
+      var text = document.getElementById("status-text");
+      try {
+        var now = agoraNoFuso();
+        var today = CONFIG.hours[now.day];
+
+        if (today && now.minutes >= today[0] * 60 && now.minutes < today[1] * 60) {
+          box.dataset.state = "open";
+          text.textContent = "Aberto agora, fecha às " + today[1] + "h";
+          return;
+        }
+
+        box.dataset.state = "closed";
+        if (today && now.minutes < today[0] * 60) {
+          text.textContent = "Fechado, abre hoje às " + today[0] + "h";
+          return;
+        }
+        for (var i = 1; i <= 7; i++) {
+          var d = (now.day + i) % 7;
+          if (CONFIG.hours[d]) {
+            text.textContent = "Fechado, abre " + (i === 1 ? "amanhã" : DIAS[d]) + " às " + CONFIG.hours[d][0] + "h";
+            return;
+          }
+        }
+      } catch (e) {
+        // Sem suporte a Intl: mantém o texto padrão
+      }
+    }
+
+    atualizarStatus();
+    setInterval(atualizarStatus, 60000);
+  </script>
+</body>
+</html>
